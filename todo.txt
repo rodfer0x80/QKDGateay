@@ -1,0 +1,29 @@
+[ ] 1. Implement CLI Flags for the Demo
+Right now, you have to edit the code to change the fiber length. Supervisors love interactive demos.
+* TODO: Use Go's `flag` package in `kms-server/main.go` to pass variables at runtime. 
+* Goal: Run `./kms-server.elf --distance=50` (works) and then `./kms-server.elf --distance=150` (fails over) without recompiling.
+
+[ ] 2. Polish the Console Output (Logging)
+Standard `fmt.Println` looks amateurish. 
+* TODO: Implement a structured logger (like Go's new standard library `slog` or `logrus`). 
+* Goal: Use color-coded outputs: [INFO] (Green) for successful QKD fetches, [WARN] (Yellow) for high QBER, and [CRITICAL] (Red) for triggering the PQC fallback. This makes the failover visually obvious during a presentation.
+
+[ ] 3. Prove the Security (Negative Testing)
+Supervisors care about edge cases. You need to prove the gateway is secure against bad actors.
+* TODO: Create a rogue script (e.g., `curl` or a bad Go client) that tries to query the KMS without the proper Ed25519 mTLS certificate.
+* Goal: Show the supervisor the server dropping the connection: "Look, if a compromised device on the network tries to steal our quantum keys, the ETSI API rejects them at the TLS layer."
+
+[ ] 4. Benchmark the Fallback Latency
+"How fast is the failover?" is the first question a networking professor will ask.
+* TODO: Wrap your `fetchQKDKey()` and `performPQCFallback()` calls in `time.Now()` and `time.Since()` in the gateway.
+* Goal: Print the exact millisecond latency it took to realize the QKD link was dead and successfully negotiate the Kyber key.
+
+[ ] 5. Read the Specific Vendor API Documentation
+Not all ETSI 014 implementations are perfectly identical. 
+* TODO: Ask your supervisor which vendor (Toshiba, IDQ, QuantumCTek) the lab is getting. Find their specific API manual. 
+* Goal: Tell your supervisor, "My JSON payload and mTLS configuration are already mapped to the specific endpoints required by the Toshiba appliance. Once we plug it in, we only change the IP address."
+
+[ ] 6. Draft the Architecture Diagram
+Never walk into a thesis meeting without a diagram.
+* TODO: Draw a simple visual showing Alice (KMS) -> Bob (Gateway). Show the primary path (ETSI/QKD) and the secondary path (CIRCL/PQC).
+
